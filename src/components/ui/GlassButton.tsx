@@ -54,14 +54,14 @@ export function GlassButton({
       className={[
         "group relative inline-flex items-center justify-center",
         SIZE_CLASSES[size],
-        "rounded-full bg-[#1a1b22] text-white-100",
-        "border border-white/[0.06]",
-        "shadow-[0_8px_24px_-8px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.08)]",
+        "rounded-full bg-[var(--color-card)] text-white-100",
+        "border border-[var(--color-border)]",
+        "shadow-[var(--shadow-card)]",
         "transition-all duration-200 ease-out",
-        "hover:bg-[#22232b] hover:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.12)]",
+        "hover:bg-[var(--color-card-hover)] hover:border-[var(--color-border-strong)]",
         "active:scale-[0.98]",
         "disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5cad4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary",
         fullWidth ? "w-full" : "",
         className,
       ]
@@ -72,7 +72,7 @@ export function GlassButton({
       {/* Highlight superior decorativo */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
+        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[var(--color-border-strong)] to-transparent"
       />
 
       {Icon ? (

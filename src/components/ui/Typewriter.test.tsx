@@ -24,9 +24,12 @@ describe("Typewriter", () => {
     });
     expect(container.textContent).toContain("Ho");
 
-    act(() => {
-      vi.advanceTimersByTime(80);
-    });
+    // ponytail: one act per tick — React flushes the next timer only after each act
+    for (let i = 0; i < 2; i++) {
+      act(() => {
+        vi.advanceTimersByTime(10);
+      });
+    }
     expect(container.textContent).toContain("Hola");
 
     vi.useRealTimers();

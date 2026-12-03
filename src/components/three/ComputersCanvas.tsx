@@ -35,6 +35,8 @@ export default function ComputersCanvas() {
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 500px)");
+    // Synchronize browser-only viewport after SSR, before subscribing to changes.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsMobile(mediaQuery.matches);
 
     const handleChange = (event: MediaQueryListEvent) => {

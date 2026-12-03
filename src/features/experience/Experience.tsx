@@ -1,40 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { type MouseEvent } from "react";
 import { useTranslation } from "@/lib/i18n/LangProvider";
 import type { ExpItem } from "@/data/i18n";
+import { Section } from "@/components/ui/Section";
 
 function ExpCard({ item, nowLabel }: { item: ExpItem; nowLabel: string }) {
-  const onMove = (e: MouseEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-  };
-
   return (
     <div
-      onMouseMove={onMove}
-      className="exp-card-root relative p-7 rounded-2xl border border-white/[0.06] backdrop-blur-md transition-all overflow-hidden hover:-translate-y-0.5"
-      style={{
-        background: "rgba(255,255,255,0.025)",
-      }}
+      className="portfolio-card relative p-6 sm:p-7 overflow-hidden"
     >
-      <span
-        aria-hidden="true"
-        className="exp-glow pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
-        style={{
-          background:
-            "radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(197,202,212,0.08), transparent 40%)",
-        }}
-      />
-
       <div className="flex items-center gap-4 mb-4 relative z-10">
         <span
-          className="shrink-0 w-12 h-12 rounded-full flex items-center justify-center overflow-hidden"
+          className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center overflow-hidden"
           style={{
             background: item.iconBg,
-            border: "2px solid #000",
+            border: "1px solid var(--color-line-strong)",
           }}
           aria-hidden="true"
         >
@@ -60,9 +41,9 @@ function ExpCard({ item, nowLabel }: { item: ExpItem; nowLabel: string }) {
           <span
             className="text-[10px] font-bold tracking-[0.12em] uppercase px-2.5 py-1 rounded-full"
             style={{
-              background: "rgba(134,239,172,0.12)",
-              color: "#86efac",
-              border: "1px solid rgba(134,239,172,0.3)",
+              background: "var(--color-black-100)",
+              color: "var(--color-accent)",
+              border: "1px solid var(--color-line-strong)",
             }}
           >
             {nowLabel}
@@ -90,22 +71,14 @@ function ExpCard({ item, nowLabel }: { item: ExpItem; nowLabel: string }) {
         {item.chips.map((chip) => (
           <span
             key={chip}
-            className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] text-white-100/85"
+            className="project-tag"
           >
             {chip}
           </span>
         ))}
       </div>
 
-      <style jsx>{`
-        .exp-card-root:hover {
-          border-color: rgba(255, 255, 255, 0.18);
-          box-shadow: var(--shadow-card);
-        }
-        .exp-card-root:hover .exp-glow {
-          opacity: 1;
-        }
-      `}</style>
+
     </div>
   );
 }
@@ -113,11 +86,8 @@ function ExpCard({ item, nowLabel }: { item: ExpItem; nowLabel: string }) {
 export function Experience() {
   const { t } = useTranslation();
   return (
-    <section
-      id="work"
-      className="hash-anchor relative max-w-[1280px] mx-auto px-6 sm:px-16 py-16 sm:py-24 lg:py-36"
-    >
-      <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-10 lg:gap-20 mt-6">
+    <Section id="work">
+      <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-10 lg:gap-20">
         <aside className="lg:sticky lg:top-32 self-start reveal">
           <span className="eyebrow">{t.exp.eyebrow}</span>
           <h2 className="h2 mt-4 mb-4 text-white-100">{t.exp.title}</h2>
@@ -136,6 +106,6 @@ export function Experience() {
           ))}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

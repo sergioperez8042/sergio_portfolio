@@ -27,7 +27,7 @@ type Particle = {
  */
 export function ParticlesBackground({
   className = "",
-  color = "#c5cad4",
+  color,
   density = 14000,
   linkDistance = 130,
   speed = 0.25,
@@ -40,6 +40,8 @@ export function ParticlesBackground({
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const particleColor = color ?? getComputedStyle(document.documentElement).getPropertyValue("--color-accent").trim();
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -109,9 +111,8 @@ export function ParticlesBackground({
           const d = Math.hypot(dx, dy);
           if (d < linkDistance) {
             const alpha = 1 - d / linkDistance;
-            ctx.strokeStyle = `${color}${Math.floor(alpha * 80)
-              .toString(16)
-              .padStart(2, "0")}`;
+            ctx.strokeStyle = particleColor;
+            ctx.globalAlpha = alpha * 0.3;
             ctx.lineWidth = 0.6;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -126,9 +127,8 @@ export function ParticlesBackground({
         const dm = Math.hypot(dxm, dym);
         if (dm < linkDistance * 1.2) {
           const alpha = 1 - dm / (linkDistance * 1.2);
-          ctx.strokeStyle = `${color}${Math.floor(alpha * 140)
-            .toString(16)
-            .padStart(2, "0")}`;
+          ctx.strokeStyle = particleColor;
+          ctx.globalAlpha = alpha * 0.5;
           ctx.lineWidth = 0.8;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -136,13 +136,14 @@ export function ParticlesBackground({
           ctx.stroke();
         }
 
-        ctx.fillStyle = color;
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = particleColor;
         ctx.beginPath();
         ctx.arc(a.x, a.y, 1.6, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      raf = requestAnimationFrame(draw);
+      if (!prefersReducedMotion) raf = requestAnimationFrame(draw);
     };
 
     resize();

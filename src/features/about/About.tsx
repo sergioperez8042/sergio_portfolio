@@ -1,86 +1,36 @@
 "use client";
 
-import Image from "next/image";
+import { Briefcase, CalendarCheck, Download, GraduationCap, Globe2, MapPin, Monitor } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LangProvider";
+import { Section } from "@/components/ui/Section";
+import { Card } from "@/components/ui/Card";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { HeroMeta } from "@/features/hero/HeroMeta";
+
+const META_ICONS = [MapPin, Globe2, Monitor, CalendarCheck, Briefcase, GraduationCap];
 
 export function About() {
   const { t } = useTranslation();
   return (
-    <section
-      id="about"
-      className="hash-anchor relative max-w-[1280px] mx-auto px-6 sm:px-16 py-16 sm:py-24 lg:py-36"
-    >
-      <div className="reveal">
-        <span className="eyebrow">{t.about.eyebrow}</span>
-        <h2 className="h2 mt-4 text-white-100 max-w-[24ch]">
-          {t.about.title}
-        </h2>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-10 lg:gap-20 items-start mt-10">
-        {/* Photo card */}
-        <div
-          className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 reveal mx-auto lg:mx-0 max-w-[320px] sm:max-w-[360px] lg:max-w-none w-full"
-          style={{
-            background:
-              "linear-gradient(160deg, #1a1b22 0%, #0a0a0d 100%)",
-            boxShadow: "var(--shadow-card)",
-          }}
-        >
-          <Image
-            src="/me.png"
-            alt="Foto de Sergio Rodríguez"
-            fill
-            sizes="(max-width: 1024px) 100vw, 380px"
-            className="object-cover"
-            priority
-          />
-          {/* Frame deco */}
-          <span
-            className="absolute top-3 left-3 w-7 h-7 border-l border-t border-[var(--color-accent)] opacity-60"
-            aria-hidden="true"
-          />
-          <span
-            className="absolute top-3 right-3 w-7 h-7 border-r border-t border-[var(--color-accent)] opacity-60"
-            aria-hidden="true"
-          />
-          <span
-            className="absolute bottom-3 left-3 w-7 h-7 border-l border-b border-[var(--color-accent)] opacity-60"
-            aria-hidden="true"
-          />
-          <span
-            className="absolute bottom-3 right-3 w-7 h-7 border-r border-b border-[var(--color-accent)] opacity-60"
-            aria-hidden="true"
-          />
-          <span className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] text-secondary tracking-[0.18em] uppercase">
-            {t.about.photoTag}
-          </span>
-        </div>
-
-        {/* Bio */}
+    <Section id="about">
+      <div className="about-layout grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-20 items-center">
         <div className="reveal">
-          {t.about.paragraphs.map((p, i) => (
-            <p
-              key={i}
-              className="text-[17px] leading-[1.75] text-white-100/90 mb-5 max-w-[60ch]"
-              dangerouslySetInnerHTML={{ __html: p }}
-            />
-          ))}
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-7 mt-10 pt-8 border-t border-white/[0.06]">
-            {t.about.meta.map((item) => (
-              <div key={item.lbl}>
-                <div className="text-[10px] tracking-[0.18em] uppercase text-secondary mb-1.5">
-                  {item.lbl}
-                </div>
-                <div className="text-[14px] font-semibold text-white-100">
-                  {item.val}
-                </div>
-              </div>
-            ))}
+          <SectionHeader eyebrow={t.about.eyebrow} title={t.about.title} />
+          <div className="mt-7 space-y-5">
+            {t.about.paragraphs.map((paragraph) => <p key={paragraph} className="text-[15px] leading-relaxed text-secondary" dangerouslySetInnerHTML={{ __html: paragraph }} />)}
           </div>
+          <HeroMeta items={t.hero.meta} />
+          <a href="/sergio-rodriguez-cv.pdf" download className="pill-button mt-8"><Download className="h-4 w-4" aria-hidden="true" />{t.hero.ctaSecondary}</a>
         </div>
+        <Card className="reveal p-6 sm:p-8">
+          <dl className="divide-y divide-[var(--color-border)]">
+            {t.about.meta.map((item, index) => {
+              const Icon = META_ICONS[index % META_ICONS.length] ?? MapPin;
+              return <div key={item.lbl} className="flex items-center gap-4 py-5 first:pt-0 last:pb-0"><span className="icon-box"><Icon className="h-5 w-5" aria-hidden="true" /></span><div className="min-w-0"><dt className="text-xs uppercase tracking-widest text-secondary">{item.lbl}</dt><dd className="mt-1.5 text-sm font-medium text-white-100">{item.val}</dd></div></div>;
+            })}
+          </dl>
+        </Card>
       </div>
-    </section>
+    </Section>
   );
 }

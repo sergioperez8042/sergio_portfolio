@@ -28,6 +28,7 @@ export function Typewriter({
   );
 
   useEffect(() => {
+    if (words.length === 0) return;
     const current = words[wordIndex] ?? "";
     if (phase === "typing") {
       if (text.length < current.length) {
@@ -48,8 +49,11 @@ export function Typewriter({
         );
         return () => clearTimeout(id);
       }
-      setWordIndex((i) => (i + 1) % words.length);
-      setPhase("typing");
+      const id = setTimeout(() => {
+        setWordIndex((i) => (i + 1) % words.length);
+        setPhase("typing");
+      }, typeSpeed);
+      return () => clearTimeout(id);
     }
   }, [text, phase, wordIndex, words, typeSpeed, deleteSpeed, holdMs]);
 

@@ -4,13 +4,13 @@ import { useTranslation } from "@/lib/i18n/LangProvider";
 import { LANGS, type Lang } from "@/data/i18n";
 
 export function LangToggle({ className = "" }: { className?: string }) {
-  const { lang, setLang } = useTranslation();
+  const { lang, setLang, t } = useTranslation();
   return (
     <div
       role="group"
-      aria-label="Language"
+      aria-label={t.nav.language}
       className={[
-        "inline-flex p-[3px] rounded-full bg-white/[0.03] border border-white/[0.06]",
+        "inline-flex p-[3px] rounded-full bg-[var(--color-card)] border border-[var(--color-border)]",
         className,
       ].join(" ")}
     >

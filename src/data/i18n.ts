@@ -22,6 +22,16 @@ export type ExpItem = {
 
 export type TechItem = { name: string; slug: string; hex?: string };
 
+export type WorkItem = {
+  name: string;
+  desc: string;
+  tags: string[];
+  image?: string;
+  logo?: string;
+  liveUrl?: string;
+  sourceUrl?: string;
+};
+
 export type CaseStep = {
   step: string;
   title: string;
@@ -34,13 +44,23 @@ export const LANGS: Lang[] = ["es", "en"];
 export const content = {
   es: {
     nav: {
+      language: "Idioma",
+      label: "Navegación principal",
+      openMenu: "Abrir menú",
+      closeMenu: "Cerrar menú",
+      homeLabel: "Ir al inicio",
       about: "Sobre mí",
       work: "Experiencia",
       projects: "Proyectos",
       cta: "Hablemos",
     },
     hero: {
-      status: "Disponible para nuevos proyectos · Q2 2026",
+      eyebrow: "HOLA, SOY",
+      firstName: "Sergio",
+      lastName: "Rodríguez",
+      portraitAlt: "Retrato de Sergio Rodríguez",
+      status: "Disponible para nuevos proyectos",
+      platforms: "También en",
       line1: "Construyo producto",
       typeWords: [
         "en producción.",
@@ -80,7 +100,9 @@ export const content = {
         { lbl: "Base", val: "Burgos, España" },
         { lbl: "Idiomas", val: "Español · English" },
         { lbl: "Modalidad", val: "Remoto / Híbrido" },
-        { lbl: "Disponible", val: "Q2 2026" },
+        { lbl: "Disponible", val: "Ahora" },
+        { lbl: "Sectores", val: "Hotelería · Fintech · Retail · Consultoría enterprise" },
+        { lbl: "Formación", val: "Ingeniería informática · CUJAE, La Habana · 2016 — 2022" },
       ],
     },
     exp: {
@@ -99,12 +121,28 @@ export const content = {
           points: [
             "Lidero proyectos en una consultora Odoo Partner con clientes en EE.UU., España y Centroamérica: implementaciones Odoo end-to-end, desarrollo de módulos custom, apps móviles (Flutter / React Native) y sitios integrados a ERP/CRM.",
             "Levanté el portal cliente principal sobre Next.js 16 + RSC + Tailwind v4 — TTI de 4.2s a 1.3s y Lighthouse 98.",
-            "Frontends React/React Native conectados a Odoo vía APIs REST — features que rinden en producción y reducción medible de tickets de soporte tras automatizar flujos del ERP.",
+            "Integraciones de frontends React/React Native con Odoo vía MCP y APIs REST — resultado típico: −40% de tickets de soporte tras automatizar flujos del ERP.",
+            "Roadmap trimestral y entrega ágil con equipos distribuidos entre EE.UU., España y Centroamérica.",
+            "Consultoría, implementación, desarrollo, formación y soporte sobre el stack Odoo (ERP, CRM, Website, Marketing).",
           ],
           chips: ["Odoo", "Next.js", "TypeScript", "React Native", "Flutter", "ERP"],
         },
         {
-          role: "Next.js Developer",
+          role: "Frontend & Mobile Developer",
+          company: "Virtual Spot",
+          date: "2026 — Presente",
+          now: false,
+          icon: "/company/virtualspot.jpg",
+          iconBg: "#ffffff",
+          points: [
+            "Aztruz: app móvil Flutter (iOS/Android) de compatibilidad astrológica — carta natal, sinastría, match, chat, suscripción con Stripe, anuncios, login con Apple y Google y avisos push.",
+            "Panel de administración en Vue 3 + TypeScript + PrimeVue: verificación de identidad (KYC), cobros y reembolsos con Stripe, analítica y exportaciones CSV/XLSX/JSON.",
+            "Plataforma de preparación de exámenes: web de alumnos (simulacros, OTP, PWA) y panel con banco de preguntas, importación masiva y tests E2E.",
+          ],
+          chips: ["Flutter", "Vue 3", "TypeScript", "Stripe", "PWA"],
+        },
+        {
+          role: "Frontend Web Developer",
           company: "Octupus",
           date: "2023 — 2024",
           now: false,
@@ -118,12 +156,12 @@ export const content = {
           chips: ["Next.js", "Odoo", "REST APIs", "SEO"],
         },
         {
-          role: "React Developer",
+          role: "Desarrollador de software",
           company: "MOME",
           date: "2021 — 2023",
           now: false,
           icon: "/company/mome.png",
-          iconBg: "#14151a",
+          iconBg: "#ff0f5e",
           points: [
             "Sistema de comunicación para plataforma de venta publicitaria — interacción y eficiencia en gestión de anuncios.",
             "Funcionalidades clave con Next.js, React, TypeScript y Styled Components.",
@@ -132,12 +170,12 @@ export const content = {
           chips: ["React", "Next.js", "TypeScript", "Node.js"],
         },
         {
-          role: "React Native & React Developer",
+          role: "React Native Developer",
           company: "Soaint",
           date: "2022 — 2023",
           now: false,
           icon: "/company/soaint.png",
-          iconBg: "#14151a",
+          iconBg: "#ffffff",
           points: [
             "Refactorización integral de la app móvil: navegación, accesibilidad y rediseño de componentes clave.",
             "Nuevas funcionalidades que aumentaron la utilidad y retención de la app.",
@@ -147,7 +185,7 @@ export const content = {
         {
           role: "Frontend Developer",
           company: "Countigo SRL",
-          date: "2020 — 2022",
+          date: "2021 — 2022",
           now: false,
           icon: "/company/countigo.png",
           iconBg: "#ffffff",
@@ -160,6 +198,39 @@ export const content = {
           chips: ["React", "TypeScript", "React Native", "Flutter", "REST APIs"],
         },
       ] as ExpItem[],
+    },
+    services: {
+      eyebrow: "Servicios",
+      title: "Lo que hago",
+      cta: "Saber más",
+      items: [
+        {
+          title: "Desarrollo Frontend",
+          text: "Interfaces con React y Next.js, portales corporativos y comercio electrónico conectados a APIs.",
+        },
+        {
+          title: "Aplicaciones móviles",
+          text: "Apps multiplataforma con React Native y Flutter: navegación, componentes e integración de servicios.",
+        },
+        {
+          title: "Odoo e integraciones ERP",
+          text: "Implementaciones Odoo, módulos a medida y conexiones entre el ERP, la web y el CRM.",
+        },
+        {
+          title: "Gestión de proyectos",
+          text: "Del requisito a la entrega: coordinación de equipos distribuidos y seguimiento ágil del producto.",
+        },
+      ],
+    },
+    skills: {
+      note: "Autoevaluación orientativa, no certificación.",
+      bars: [
+        { name: "React / Next.js", value: 92 },
+        { name: "TypeScript", value: 88 },
+        { name: "Odoo / Python", value: 85 },
+        { name: "React Native / Flutter", value: 80 },
+        { name: "Project Management", value: 90 },
+      ],
     },
     tech: {
       eyebrow: "Stack",
@@ -174,7 +245,7 @@ export const content = {
             { name: "TypeScript", slug: "typescript" },
             { name: "Tailwind CSS", slug: "tailwindcss" },
             { name: "Framer Motion", slug: "framer" },
-            { name: "Three.js", slug: "threedotjs" },
+            { name: "Three.js", slug: "threedotjs", hex: "f0f0f5" },
           ],
         },
         {
@@ -207,6 +278,12 @@ export const content = {
       ] as { title: string; items: TechItem[] }[],
     },
     works: {
+      viewAll: "Ver todos",
+      imageAlt: "Captura de",
+      openProject: "Abrir proyecto",
+      liveLabel: "Visitar proyecto",
+      sourceLabel: "Ver código fuente",
+      privateClient: "Cliente privado",
       eyebrow: "Trabajos seleccionados",
       title: "Proyectos seleccionados.",
       lede: "Una muestra de lo que he entregado recientemente — desde plataformas e-commerce hasta integraciones Odoo.",
@@ -227,6 +304,18 @@ export const content = {
         sourceUrl: "https://github.com/sergioperez8042/sophia_ecommerce",
       },
       others: [
+        {
+          name: "Aztruz",
+          desc: "App de compatibilidad astrológica: app móvil iOS/Android con carta natal, sinastría, match y chat. Suscripción con Stripe, anuncios, login con Apple y Google y avisos push. Incluye panel de administración (verificación de identidad, cobros, analítica, exportaciones).",
+          tags: ["Flutter", "Vue 3", "TypeScript", "PrimeVue", "Stripe"],
+          logo: "/projects/aztruz.svg",
+        },
+        {
+          name: "Plataforma de preparación de exámenes",
+          desc: "Web de alumnos con simulacros, resultados y acceso por código (OTP), instalable como app (PWA). Panel de administración con banco de preguntas, importación masiva, configuración de exámenes, editor de texto enriquecido y auditoría.",
+          tags: ["Vue 3", "TypeScript", "Pinia", "PWA", "reCAPTCHA"],
+          logo: "/projects/exam-platform.svg",
+        },
         {
           name: "Global Distribuidora & Comercializadora",
           desc: "Sitio corporativo bilingüe (ES/EN) para importadora de café premium y alimentos. App Router con i18n por ruta, animaciones cuidadas y galería de productos.",
@@ -249,7 +338,6 @@ export const content = {
           tags: ["Next.js", "Tailwind", "Vercel"],
           image: "/projects/drizoro.png",
           liveUrl: "https://drizoro.vercel.app",
-          sourceUrl: "https://github.com/sergioperez8042/drizoro",
         },
         {
           name: "Colibrí Spa",
@@ -257,9 +345,8 @@ export const content = {
           tags: ["Next.js", "TypeScript", "Vercel"],
           image: "/projects/colibri.png",
           liveUrl: "https://colibri-spa.vercel.app",
-          sourceUrl: "https://github.com/sergioperez8042/colibri_spa",
         },
-      ],
+      ] as WorkItem[],
     },
     caseStudy: {
       eyebrow: "Caso de estudio · 01",
@@ -323,13 +410,14 @@ export const content = {
       title: "Hablemos de lo que quieres construir.",
       lede: "Cuéntame en qué estás trabajando: una idea, un legacy que pide refactor, un equipo que necesita arquitectura. Respondo en menos de 24h laborables.",
       info: [
+        { icon: "clock", lbl: "Tiempo de respuesta", val: "Menos de 24h laborables" },
         { icon: "mail", lbl: "Email", val: "8042sergi@gmail.com" },
         {
           icon: "pin",
           lbl: "Ubicación",
           val: "Burgos · Remoto worldwide",
         },
-        { icon: "clock", lbl: "Disponibilidad", val: "Q2 2026 — abierto" },
+        { icon: "clock", lbl: "Disponibilidad", val: "Abierto a proyectos" },
       ],
       intents: [
         "Producto nuevo",
@@ -351,6 +439,9 @@ export const content = {
       socials: { linkedin: "LinkedIn", github: "GitHub" },
     },
     footer: {
+      socialTitle: "Conectemos",
+      madeIn: "Hecho en Burgos",
+      backToTop: "Volver arriba",
       tagline:
         "Frontend Developer & Project Manager. Construyendo desde Burgos para clientes en ES · EAU · LATAM.",
       cols: [
@@ -361,17 +452,6 @@ export const content = {
             { label: "Experiencia", href: "#work" },
             { label: "Proyectos", href: "#projects" },
             { label: "Contacto", href: "#contact" },
-          ],
-        },
-        {
-          title: "Recursos",
-          links: [
-            { label: "GitHub", href: "https://github.com/sergioperez8042" },
-            {
-              label: "LinkedIn",
-              href: "https://www.linkedin.com/in/sergio-rp-dev",
-            },
-            { label: "Email", href: "mailto:8042sergi@gmail.com" },
           ],
         },
         {
@@ -390,13 +470,23 @@ export const content = {
   },
   en: {
     nav: {
+      language: "Language",
+      label: "Main navigation",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      homeLabel: "Go to home",
       about: "About",
       work: "Experience",
       projects: "Work",
       cta: "Let's talk",
     },
     hero: {
-      status: "Available for new work · Q2 2026",
+      eyebrow: "HELLO, I’M",
+      firstName: "Sergio",
+      lastName: "Rodríguez",
+      portraitAlt: "Portrait of Sergio Rodríguez",
+      status: "Available for new work",
+      platforms: "Also on",
       line1: "I build product",
       typeWords: [
         "in production.",
@@ -436,7 +526,9 @@ export const content = {
         { lbl: "Base", val: "Burgos, Spain" },
         { lbl: "Languages", val: "Spanish · English" },
         { lbl: "Setup", val: "Remote / Hybrid" },
-        { lbl: "Available", val: "Q2 2026" },
+        { lbl: "Available", val: "Now" },
+        { lbl: "Sectors", val: "Hospitality · Fintech · Retail · Enterprise consulting" },
+        { lbl: "Education", val: "Software Engineering · CUJAE, Havana · 2016 — 2022" },
       ],
     },
     exp: {
@@ -455,12 +547,28 @@ export const content = {
           points: [
             "Lead projects at an Odoo Partner consultancy serving clients in the U.S., Spain and Central America: end-to-end Odoo implementations, custom module development, mobile apps (Flutter / React Native) and ERP/CRM-integrated websites.",
             "Built the main client portal on Next.js 16 + RSC + Tailwind v4 — TTI from 4.2s to 1.3s, Lighthouse 98.",
-            "React / React Native frontends connected to Odoo via REST APIs — features that perform in production and measurable drop in support tickets after automating ERP flows.",
+            "Integrations of React / React Native frontends with Odoo via MCP and REST APIs — typical result: −40% support tickets after automating ERP flows.",
+            "Quarterly roadmap and agile delivery with distributed teams across the US, Spain and Central America.",
+            "Consulting, implementation, development, training and support across the Odoo stack (ERP, CRM, Website, Marketing).",
           ],
           chips: ["Odoo", "Next.js", "TypeScript", "React Native", "Flutter", "ERP"],
         },
         {
-          role: "Next.js Developer",
+          role: "Frontend & Mobile Developer",
+          company: "Virtual Spot",
+          date: "2026 — Present",
+          now: false,
+          icon: "/company/virtualspot.jpg",
+          iconBg: "#ffffff",
+          points: [
+            "Aztruz: Flutter (iOS/Android) astrology compatibility app — natal chart, synastry, matching, chat, Stripe subscriptions, ads, Apple and Google sign-in and push notifications.",
+            "Admin panel in Vue 3 + TypeScript + PrimeVue: identity verification (KYC), Stripe payments and refunds, analytics and CSV/XLSX/JSON exports.",
+            "Exam preparation platform: student web app (mock exams, OTP, PWA) and admin panel with question bank, bulk import and E2E tests.",
+          ],
+          chips: ["Flutter", "Vue 3", "TypeScript", "Stripe", "PWA"],
+        },
+        {
+          role: "Frontend Web Developer",
           company: "Octupus",
           date: "2023 — 2024",
           now: false,
@@ -474,12 +582,12 @@ export const content = {
           chips: ["Next.js", "Odoo", "REST APIs", "SEO"],
         },
         {
-          role: "React Developer",
+          role: "Software Developer",
           company: "MOME",
           date: "2021 — 2023",
           now: false,
           icon: "/company/mome.png",
-          iconBg: "#14151a",
+          iconBg: "#ff0f5e",
           points: [
             "Communication system for an ad-sales platform — improved interaction and ad-management efficiency.",
             "Key features built with Next.js, React, TypeScript and Styled Components.",
@@ -488,12 +596,12 @@ export const content = {
           chips: ["React", "Next.js", "TypeScript", "Node.js"],
         },
         {
-          role: "React Native & React Developer",
+          role: "React Native Developer",
           company: "Soaint",
           date: "2022 — 2023",
           now: false,
           icon: "/company/soaint.png",
-          iconBg: "#14151a",
+          iconBg: "#ffffff",
           points: [
             "Full refactor of the mobile app: navigation, accessibility and redesign of key components.",
             "Shipped new features that increased usefulness and retention.",
@@ -503,7 +611,7 @@ export const content = {
         {
           role: "Frontend Developer",
           company: "Countigo SRL",
-          date: "2020 — 2022",
+          date: "2021 — 2022",
           now: false,
           icon: "/company/countigo.png",
           iconBg: "#ffffff",
@@ -516,6 +624,39 @@ export const content = {
           chips: ["React", "TypeScript", "React Native", "Flutter", "REST APIs"],
         },
       ] as ExpItem[],
+    },
+    services: {
+      eyebrow: "Services",
+      title: "What I do",
+      cta: "Learn more",
+      items: [
+        {
+          title: "Frontend Development",
+          text: "React and Next.js interfaces, corporate portals and e-commerce connected to APIs.",
+        },
+        {
+          title: "Mobile Apps",
+          text: "Cross-platform React Native and Flutter apps: navigation, components and service integrations.",
+        },
+        {
+          title: "Odoo & ERP integrations",
+          text: "Odoo implementations, custom modules and connections between ERP, web and CRM.",
+        },
+        {
+          title: "Project Management",
+          text: "From requirements to delivery: coordinating distributed teams and agile product delivery.",
+        },
+      ],
+    },
+    skills: {
+      note: "Indicative self-assessment, not a certification.",
+      bars: [
+        { name: "React / Next.js", value: 92 },
+        { name: "TypeScript", value: 88 },
+        { name: "Odoo / Python", value: 85 },
+        { name: "React Native / Flutter", value: 80 },
+        { name: "Project Management", value: 90 },
+      ],
     },
     tech: {
       eyebrow: "Stack",
@@ -530,7 +671,7 @@ export const content = {
             { name: "TypeScript", slug: "typescript" },
             { name: "Tailwind CSS", slug: "tailwindcss" },
             { name: "Framer Motion", slug: "framer" },
-            { name: "Three.js", slug: "threedotjs" },
+            { name: "Three.js", slug: "threedotjs", hex: "f0f0f5" },
           ],
         },
         {
@@ -563,6 +704,12 @@ export const content = {
       ] as { title: string; items: TechItem[] }[],
     },
     works: {
+      viewAll: "View all",
+      imageAlt: "Screenshot of",
+      openProject: "Open project",
+      liveLabel: "Visit project",
+      sourceLabel: "View source code",
+      privateClient: "Private client",
       eyebrow: "Selected work",
       title: "Selected projects.",
       lede: "A taste of what I've shipped recently — from e-commerce platforms to Odoo integrations.",
@@ -583,6 +730,18 @@ export const content = {
         sourceUrl: "https://github.com/sergioperez8042/sophia_ecommerce",
       },
       others: [
+        {
+          name: "Aztruz",
+          desc: "Astrology compatibility app: iOS/Android mobile app with natal chart, synastry, matching and chat. Stripe subscriptions, ads, Apple and Google sign-in and push notifications. Includes an admin panel (identity verification, payments, analytics, exports).",
+          tags: ["Flutter", "Vue 3", "TypeScript", "PrimeVue", "Stripe"],
+          logo: "/projects/aztruz.svg",
+        },
+        {
+          name: "Exam preparation platform",
+          desc: "Student web app with mock exams, results and one-time-code (OTP) sign-in, installable as an app (PWA). Admin panel with question bank, bulk import, exam configuration, rich-text editor and audit log.",
+          tags: ["Vue 3", "TypeScript", "Pinia", "PWA", "reCAPTCHA"],
+          logo: "/projects/exam-platform.svg",
+        },
         {
           name: "Global Distribuidora & Comercializadora",
           desc: "Bilingual (ES/EN) corporate site for a premium coffee and food importer. App Router with route-based i18n, polished animations and a product gallery.",
@@ -605,7 +764,6 @@ export const content = {
           tags: ["Next.js", "Tailwind", "Vercel"],
           image: "/projects/drizoro.png",
           liveUrl: "https://drizoro.vercel.app",
-          sourceUrl: "https://github.com/sergioperez8042/drizoro",
         },
         {
           name: "Colibrí Spa",
@@ -613,9 +771,8 @@ export const content = {
           tags: ["Next.js", "TypeScript", "Vercel"],
           image: "/projects/colibri.png",
           liveUrl: "https://colibri-spa.vercel.app",
-          sourceUrl: "https://github.com/sergioperez8042/colibri_spa",
         },
-      ],
+      ] as WorkItem[],
     },
     caseStudy: {
       eyebrow: "Case study · 01",
@@ -679,13 +836,14 @@ export const content = {
       title: "Let's talk about what you want to build.",
       lede: "Tell me what you're working on: an idea, a legacy that needs refactoring, a team that needs architecture. I reply within 24 working hours.",
       info: [
+        { icon: "clock", lbl: "Response time", val: "Within 24 working hours" },
         { icon: "mail", lbl: "Email", val: "8042sergi@gmail.com" },
         {
           icon: "pin",
           lbl: "Location",
           val: "Burgos · Remote worldwide",
         },
-        { icon: "clock", lbl: "Availability", val: "Q2 2026 — open" },
+        { icon: "clock", lbl: "Availability", val: "Open to projects" },
       ],
       intents: [
         "New product",
@@ -707,6 +865,9 @@ export const content = {
       socials: { linkedin: "LinkedIn", github: "GitHub" },
     },
     footer: {
+      socialTitle: "Let’s connect",
+      madeIn: "Made in Burgos",
+      backToTop: "Back to top",
       tagline:
         "Frontend Developer & Project Manager. Building from Burgos for clients across ES · UAE · LATAM.",
       cols: [
@@ -717,17 +878,6 @@ export const content = {
             { label: "Experience", href: "#work" },
             { label: "Work", href: "#projects" },
             { label: "Contact", href: "#contact" },
-          ],
-        },
-        {
-          title: "Resources",
-          links: [
-            { label: "GitHub", href: "https://github.com/sergioperez8042" },
-            {
-              label: "LinkedIn",
-              href: "https://www.linkedin.com/in/sergio-rp-dev",
-            },
-            { label: "Email", href: "mailto:8042sergi@gmail.com" },
           ],
         },
         {

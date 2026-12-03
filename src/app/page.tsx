@@ -7,6 +7,7 @@ import { Marquee } from "@/components/ui/Marquee";
 import { Hero } from "@/features/hero/Hero";
 import { About } from "@/features/about/About";
 import { Experience } from "@/features/experience/Experience";
+import { Services } from "@/features/services/Services";
 import { Tech } from "@/features/tech/Tech";
 import { Works } from "@/features/works/Works";
 import { CaseStudy } from "@/features/case-study/CaseStudy";
@@ -24,8 +25,9 @@ export default function Home() {
         <Hero />
         <Marquee items={t.marquee} />
         <About />
-        <Experience />
+        <Services />
         <Tech />
+        <Experience />
         <Works />
         <CaseStudy />
         <Contact />

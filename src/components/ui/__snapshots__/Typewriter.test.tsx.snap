@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Typewriter > snapshot estructural 1`] = `
+<span
+  aria-live="polite"
+>
+  <span
+    aria-hidden="true"
+    class="typewriter-caret"
+  >
+    |
+  </span>
+</span>
+`;

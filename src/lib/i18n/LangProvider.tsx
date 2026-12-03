@@ -29,6 +29,8 @@ export function LangProvider({ children }: { children: ReactNode }) {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "es" || saved === "en") {
+        // SSR starts in Spanish; read browser storage only after hydration.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setLangState(saved);
       }
     } catch {

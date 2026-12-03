@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslation } from "@/lib/i18n/LangProvider";
+import { Container } from "@/components/ui/Container";
 
 export function CaseStudy() {
   const { t } = useTranslation();
@@ -9,7 +10,7 @@ export function CaseStudy() {
   return (
     <section
       id="case-study"
-      className="hash-anchor relative py-16 sm:py-24 lg:py-36"
+      className="hash-anchor relative py-20 lg:py-28"
       style={{
         background:
           "linear-gradient(180deg, var(--color-black-200) 0%, var(--color-primary) 100%)",
@@ -17,7 +18,7 @@ export function CaseStudy() {
         borderBottom: "1px solid var(--color-line)",
       }}
     >
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-16">
+      <Container>
         {/* Head */}
         <div className="max-w-[760px] mb-14 reveal">
           <span className="eyebrow">{cs.eyebrow}</span>
@@ -27,9 +28,9 @@ export function CaseStudy() {
 
         {/* Results */}
         <div
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 p-7 rounded-3xl reveal"
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 p-7 rounded-xl reveal"
           style={{
-            background: "rgba(255,255,255,0.025)",
+            background: "var(--color-tertiary)",
             border: "1px solid var(--color-line)",
           }}
         >
@@ -93,7 +94,7 @@ export function CaseStudy() {
             </div>
           </div>
         ))}
-      </div>
+      </Container>
     </section>
   );
 }
