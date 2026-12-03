@@ -1,30 +1,7 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://sergiorp.com";
-
-const sections = [
-  "",
-  "#about",
-  "#work",
-  "#projects",
-  "#case-study",
-  "#writing",
-  "#contact",
-] as const;
-
+// One-page site: #sections are not separate URLs for search engines.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-  return sections.map((section) => ({
-    url: `${SITE_URL}/${section}`,
-    lastModified,
-    changeFrequency: "monthly" as const,
-    priority: section === "" ? 1 : 0.8,
-    alternates: {
-      languages: {
-        "es-ES": `${SITE_URL}/${section}`,
-        "en-US": `${SITE_URL}/${section}`,
-      },
-    },
-  }));
+  return [{ url: `${SITE_URL}/`, lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];
 }

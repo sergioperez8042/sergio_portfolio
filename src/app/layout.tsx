@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Toaster } from "sonner";
 import { LangProvider } from "@/lib/i18n/LangProvider";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const poppins = localFont({
@@ -16,8 +17,6 @@ const poppins = localFont({
   display: "swap",
 });
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://sergiorp.com";
 
 export const viewport: Viewport = {
   themeColor: [
@@ -32,12 +31,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Sergio Rodríguez · Frontend Developer & Project Manager (React, Next.js, React Native)",
+    default: "Sergio Rodríguez · Frontend Developer & Project Manager",
     template: "%s · Sergio Rodríguez",
   },
   description:
-    "Frontend Developer & Project Manager con 5+ años entregando producto en producción. Especializado en React, Next.js, React Native, TypeScript, Three.js y Odoo. Burgos · Remoto worldwide.",
+    "Frontend Developer & Project Manager con 5+ años. Webs y apps con React, Next.js, React Native, TypeScript y Odoo. Desde Burgos, en remoto.",
   applicationName: "Sergio Portfolio",
   category: "Technology",
   classification: "Personal Portfolio",
@@ -83,14 +81,7 @@ export const metadata: Metadata = {
   creator: "Sergio Rodríguez",
   publisher: "Sergio Rodríguez",
   formatDetection: { email: false, address: false, telephone: false },
-  alternates: {
-    canonical: "/",
-    languages: {
-      "es-ES": "/",
-      "en-US": "/",
-      "x-default": "/",
-    },
-  },
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "es_ES",
