@@ -124,9 +124,7 @@ export const metadata: Metadata = {
   },
   // Icons auto-detected from src/app/icon.svg + apple-icon.svg
   verification: {
-    // Add real tokens cuando configures Search Console / Bing
-    // google: "verification-token",
-    // other: { "msvalidate.01": "..." },
+    google: "QNSy94DcvmFdziwlAWrQOe4y5KchBcODAXUC9N-TCIA",
   },
 };
 
